@@ -54,7 +54,7 @@ Alle Zahlen stehen in `tests/test_claims.py`. 20 Läufe je Zelle (Seeds 0 bis 19
   wie die Skizze; deshalb liegt sein Median auf Stufe 3 jetzt bei 1 195 (gleich dem der anderen Archiv-Regel) statt bei 1 002.
 - **Das Archiv war nicht nötig.** Erwartet war, dass das Archiv Novelty Search erst robust macht (Lehman und Stanley beschreiben es als festen Bestandteil). In diesem Labyrinth liefert die Variante ohne Archiv denselben Erfolg mit einer Vergleichsmenge von nur 100 statt (nach 400 Generationen) 2 100 Punkten: die Population
   allein bedeckt den kleinen Raum schnell genug. Das ist ein Befund über diese Aufgabe, nicht über Archive.
-- **Novelty ist kein Allheilmittel für Stufe 4.** Die einfachste Hoffnung („breit genug suchen, dann findet sie den Weg“) trägt hier nicht: auch mit k, Population und zehnfachem Budget bleibt Stufe 4 ungelöst; die Suche bleibt im Mittel noch 22 bis 26 Zellen
+- **Novelty ist kein Allheilmittel für Stufe 4.** Die einfachste Hoffnung („breit genug suchen, dann findet sie den Weg“) reicht hier nicht: auch mit k, Population und zehnfachem Budget bleibt Stufe 4 ungelöst; die Suche bleibt im Mittel noch 22 bis 26 Zellen
   (Novelty ohne Archiv, 400 000 und 40 000 Evaluationen) vor dem Ziel hängen. Das ist der Anknüpfungspunkt für spätere Stücke der Linie.
 - **Medianvergleich mit Vorbehalt.** Median 988.5 (Novelty, 20 von 20) gegen 1 267 (Fitness, nur die 11 erfolgreichen Läufe) ist kein Gleichstand der Stichproben; die Erfolgsquote ist der belastbare Vergleich.
 
