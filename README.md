@@ -13,7 +13,7 @@ Verhalten beiträgt (hier: nichts) und **wo Novelty Search scheitert** (Stufe 4,
 
 ## Kernfrage
 
-Löst die Auswahl nach Neuartigkeit, was die Auswahl nach Zielnähe nicht schafft, und was davon hängt am Archiv, an k und an der Population?
+Löst die Auswahl nach Neuartigkeit, was die Auswahl nach Fitness (Zielnähe) nicht schafft, und was davon hängt am Archiv, an k und an der Population?
 
 ## Modell und Methodik
 
