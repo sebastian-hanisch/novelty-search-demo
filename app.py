@@ -42,7 +42,7 @@ st.title("🧭 Novelty Search – suchen, ohne das Ziel zu kennen")
 st.markdown(
     """
 Im ersten Stück lief ein Roboter in die **Sackgasse**: die Fitness „möglichst nah am Ziel“ belohnte jede Fahrt, die an der Wand unter dem Ziel endete. **Novelty Search** dreht die Frage um: Ausgewählt wird nicht, wer dem Ziel am nächsten
-endet, sondern wer **anders endet als alle anderen**. Das Ziel kommt in der Auswahl gar nicht mehr vor. Weil die Suche dadurch den ganzen Raum ausbreitet, läuft sie früher oder später auch durch die Öffnung in der Wand. Dieses Stück
+endet, sondern wer **anders endet als alle anderen**. Das Ziel kommt in der Auswahl gar nicht mehr vor. Die Suche breitet sich dadurch über den Raum aus und findet so in der Studie auf den Stufen 0 bis 3 in allen 20 Läufen zum Ziel, auf Stufe 4 in keinem. Dieses Stück
 zeigt, **wann das gelingt, was ein Archiv der bisherigen Verhalten dazu beiträgt** (in diesem Labyrinth: nichts) und **wo Novelty Search scheitert** (Stufe 4).
 """
 )
@@ -156,9 +156,9 @@ if nov_ok and not fit_ok:
     st.info(f"Die Novelty-Suche erreicht das Ziel nach {C.fmt_int(nov.first_solved)} Evaluationen, die Fitness-Suche nicht (bester Abstand {min(fit.best_distance):.2f} Zellen). Das ist ein Lauf; ob es typisch ist, zeigt die Studie unten.")
 elif fit_ok and not nov_ok:
     st.info(f"Hier erreicht die Fitness-Suche das Ziel (nach {C.fmt_int(fit.first_solved)} Evaluationen), die Novelty-Suche in {gens} Generationen noch nicht (bester Abstand {min(nov.best_distance):.2f} Zellen). Novelty ist kein Allheilmittel: "
-            "wo die Fitness nicht täuscht, ist sie oft gleich schnell oder schneller.")
+            "in der Studie ist sie auf den Stufen 0 bis 2 im Median nicht schneller als die Fitness.")
 elif fit_ok and nov_ok:
-    st.info(f"Beide Suchen erreichen das Ziel: die Fitness nach {C.fmt_int(fit.first_solved)}, die Novelty nach {C.fmt_int(nov.first_solved)} Evaluationen. Wo die Fitness nicht täuscht, hat Novelty keinen Vorteil.")
+    st.info(f"Beide Suchen erreichen das Ziel: die Fitness nach {C.fmt_int(fit.first_solved)}, die Novelty nach {C.fmt_int(nov.first_solved)} Evaluationen. Das ist ein Lauf; in der Studie ist Novelty auf den Stufen 0 bis 2 im Median nicht schneller als die Fitness.")
 else:
     st.info(f"Keine der beiden Suchen erreicht das Ziel in {gens} Generationen (bester Abstand Fitness {min(fit.best_distance):.2f}, Novelty {min(nov.best_distance):.2f} Zellen; kleinster Restweg {fit.best_progress[-1]:.0f} gegen "
             f"{nov.best_progress[-1]:.0f} Zellen). Mehr Generationen oder ein anderer Seed können das ändern; die Studie unten fasst {N} Läufe zusammen.")
@@ -232,7 +232,7 @@ lf, ln = E.long_cell(PRE, "fitness"), E.long_cell(PRE, "novelty")
 st.info(
     f"Auch mit {C.fmt_int(long_budget)} Evaluationen erreicht **keine** der drei Varianten das Ziel ({E.success_count(lf['runs']) + E.success_count(ln['runs']) + E.success_count(E.long_cell(PRE, 'archive_top')['runs'])} Erfolge in {3 * N} Läufen). "
     f"Novelty kommt dem Ziel im Mittel näher als die Fitness (Restweg {sum(ln['progress']) / N:.2f} gegen {sum(lf['progress']) / N:.2f} Zellen), bleibt aber weit davon entfernt, und die Kurve flacht ab: "
-    "Mehr Rechenzeit löst das Problem nicht, die Suche braucht einen anderen Ansatz."
+    "Mehr Rechenzeit hat das Problem in diesen Läufen nicht gelöst."
 )
 
 st.markdown("---")
@@ -242,10 +242,10 @@ st.markdown(
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
 | **Das Verhaltensmaß ist richtig gewählt** (hier: die Endposition) | Novelty misst nur Unterschiede im gewählten Maß. Ein Maß, das das Wesentliche nicht trennt (zwei Fahrten mit gleicher Endposition, aber verschiedenem Weg), macht die Suche blind dafür. | **Verhaltensraum** (Folgestück): andere Maße, ihr Einfluss auf die Suche |
-| **Neuartigkeit allein genügt** | Ohne Ziel sucht die Suche überall gleich gern, auch dort, wo es nicht zum Ziel führt; je größer der Raum, desto dünner die Abdeckung (Stufe 4: nicht gelöst). | **Novelty plus Ziel** (Folgestück): beides zusammen in einer Auswahl |
+| **Neuartigkeit allein genügt** | Ohne Ziel in der Auswahl sucht die Suche auch dort, wo es nicht zum Ziel führt; auf Stufe 4 (Schlangenlinie) löst sie die Aufgabe in keinem Lauf. | **Novelty plus Ziel** (Folgestück): beides zusammen in einer Auswahl |
 | **Ein Archiv hilft** | In diesem Labyrinth hilft es nicht: dieselbe Erfolgsquote bei einer Vergleichsmenge, die bei 400 Generationen von 100 auf 2 100 Punkte wächst. Ob ein Archiv in anderen Aufgaben nötig wird, ist hier nicht gemessen. | kein Folgestück |
 | **Eine einzige beste Lösung** | Die Suche liefert den Weg zum Ziel, nicht die Menge der verschiedenen guten Wege. | **MAP-Elites** (Folgestück): Archiv nach Verhaltensbereichen |
-| **Die Suche braucht nur die Auswahl zu ändern** | Stufe 4 bleibt auch mit zehnfachem Budget ungelöst: es fehlt ein Mechanismus, der erreichte Zwischenstände gezielt weiter ausbaut. | **Go-Explore** und **POET** (Folgestücke) |
+| **Die Suche braucht nur die Auswahl zu ändern** | Stufe 4 bleibt auch mit zehnfachem Budget ungelöst. Ein anderer Ansatz ist, erreichte Zwischenstände gezielt weiter auszubauen; das misst diese Demo nicht. | **Go-Explore** und **POET** (Folgestücke) |
 """
 )
 st.caption(

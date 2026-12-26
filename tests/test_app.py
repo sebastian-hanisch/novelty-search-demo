@@ -70,7 +70,7 @@ def test_every_novelty_variant_runs(variant):
 def test_free_field_both_searches_reach_the_goal_and_the_text_says_that_novelty_has_no_advantage():
     at = _run(level_select=0)
     _ok(at)
-    assert _metric(at, "Fitness: Ergebnis") == "Ziel erreicht" and _metric(at, "Novelty: Ergebnis") == "Ziel erreicht" and any("keinen Vorteil" in i.value for i in at.info)
+    assert _metric(at, "Fitness: Ergebnis") == "Ziel erreicht" and _metric(at, "Novelty: Ergebnis") == "Ziel erreicht" and any("im Median nicht schneller" in i.value for i in at.info)
 
 
 def test_the_serpentine_fails_for_both_searches():

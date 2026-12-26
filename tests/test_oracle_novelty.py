@@ -44,7 +44,7 @@ def test_novelty_agrees_with_a_kd_tree_and_with_the_scalar_definition(k, archive
 
 
 def test_novelty_with_many_duplicate_points_agrees_too():
-    """Gestrandete Roboter enden auf demselben Punkt; solche Gleichstände sind der Normalfall an Wänden."""
+    """Viele gleiche Punkte als Stresstest für Gleichstände."""
     rng = np.random.default_rng(7)
     base = rng.uniform(0, 24, (6, 2))
     points = base[rng.integers(0, 6, 50)]
